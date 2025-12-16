@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+    <style>
+        body {
+            margin: 10% auto;
+            text-align: center;
+            width: 50%;
+        }
+        header {
+            background-color: #9d94d3;
+            padding: 20px;
+            margin-bottom: 100px;
+        }
+        button {
+            background-color: #6d81f1;
+        }
+        footer {
+            background-color: #9d94d3;
+            padding: 20px;
+            margin-top: 100px;
+        }
+    </style>
+<body>
+    <header id="head">
+        <h1>This is a Header</h1>
+        <h3>:3</h3>
+    </header>
+
+    <section>
+        <!-- styles the selected id(highlights/reverts the background) when clicked -->
+        <button onclick="document.getElementById('head').style='background-color: #6df1ca'">Highlight Header</button>
+        <button onclick="document.getElementById('foot').style='background-color: #6d81f1'">Highlight Footer</button>
+        <button onclick="document.getElementById('head').style='background-color: #9d94d3'; document.getElementById('foot').style='background-color: #9d94d3'">Clear Highlights</button>
+
+        <!--calls the function that selects from an array from the index given to the day(sunday = 0, monday = 1,..) -->
+        <button type="button" onclick="dayFunction()">Click to Display Day</button>
+
+        <p id="day"></p>
+
+        <script>
+            const days = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+
+            const d = new Date();
+            let day = days[d.getDay()];
+
+            function dayFunction() {
+                document.getElementById("day").innerHTML = day;
+            }
+        </script>
+
+        <!-- This is a single-line comment -->
+        <p id="sum"></p>
+
+        <textarea id="num1"></textarea>
+        <textarea id="num2"></textarea>
+
+        <button onclick="document.getElementById('sum').innerHTML = 'the sum is = ' + (parseInt(document.getElementById('num1').value) + parseInt(document.getElementById('num2').value));">Calculate Sum</button>
+    </section>
+
+    <footer id="foot">
+        <h1>This is a Footer</h1>
+        <h3>B)</h3>
+    </footer>
+</body>
+</html>
